@@ -6,7 +6,8 @@ platform state unless the user also requests an action.
 
 ## Custom Domains
 
-Manage domains in **Settings → Domains**. For setup instructions, see the
+Manage domains in **Settings → Domains**, or with `creght domain` from a
+terminal (`references/cli.md` "Custom Domains"). For setup instructions, see the
 [custom domain guide](https://www.creght.cn/docs/ai/custom-domain).
 
 View supported server locations in **Settings → Server Node**. A custom domain
@@ -30,9 +31,10 @@ effect only after publishing.
 
 ## Environment Variables
 
-Configure secrets manually in **Backend → Env** (`panel/backend/env`). Never
-place secrets in site or Func source code, and do not claim the agent or CLI
-configured them.
+Env vars are set in **Backend → Env** (`panel/backend/env`) or with
+`creght env list/set/unset` (`references/cli.md` "Environment Variables").
+Never place secrets in site or Func source code. A secret's value comes from
+the user; do not claim one was configured unless `creght env list` shows it.
 
 ## Members And Plans
 

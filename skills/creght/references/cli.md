@@ -562,6 +562,67 @@ Markdown** — they render via `dangerouslySetInnerHTML`. Writing Markdown into
 them produces broken, literal-text output. See `references/cms.md` for the
 exact HTML conventions, and match an existing entry's `body` when unsure.
 
+## Custom Domains
+
+`creght domain` binds custom domains to a site, as Settings → Domains does.
+Inside a pulled workspace `--site_id` is optional.
+
+```bash
+creght domain list                      # system domain + custom domains: primary, DNS, HTTPS expiry
+creght domain add www.example.com       # bind; prints the CNAME record to add
+creght domain status www.example.com    # re-checks DNS now; record, diagnosis, certificate, next step
+creght domain ssl www.example.com       # request / renew the Let's Encrypt certificate
+creght domain primary www.example.com   # others (and the system domain) redirect to it; --unset to undo
+creght domain remove old.example.com --yes
+```
+
+Binding takes three steps: `add`, then the user adds a CNAME record at their
+DNS provider pointing the domain at the site's system domain (`add` and
+`status` print the exact record), then DNS verification and a certificate.
+`add` does all three at once when DNS already points at the site; otherwise
+run `status` once the record has spread (minutes, sometimes longer), then
+`ssl` if `status` says so.
+
+- A root domain (`example.com`) cannot hold a CNAME at most DNS providers: use
+  the provider's ALIAS / ANAME / CNAME flattening, or bind `www.`.
+- Custom domains serve the **published** version, so they show nothing new
+  until `creght publish`.
+- `list` shows "plan has no custom domains" when the project's plan does not
+  include them: the domain then shows a notice instead of the site; the fix is
+  a plan upgrade in the editor, not DNS.
+- A manual `ssl` is refused while the certificate has more than ~20 days left
+  (the platform renews automatically) and allowed once per 2 minutes.
+- Mainland China server nodes need ICP filing before the domain resolves; see
+  `references/console-operations.md`.
+- `remove` takes the site off the domain immediately; it asks for
+  confirmation, and needs `--yes` when not run in a terminal. Confirm with the
+  user before removing a domain that serves a live site.
+
+## Environment Variables
+
+`creght env` manages the environment variables Func reads as
+`process.env.NAME`. They belong to the **project** (every site in it shares
+them); inside a pulled workspace `--site_id` is optional.
+
+```bash
+creght env list                          # secrets show ******; variables show their value
+creght env set OPENAI_API_KEY            # prompts for the value, input hidden
+creght env set OPENAI_API_KEY < key.txt  # or piped: printf %s "$KEY" | creght env set OPENAI_API_KEY
+creght env set SITE_NAME --type=variable --body="My site"
+creght env set -f .env                   # every NAME=VALUE line of a dotenv file
+creght env unset OLD_KEY
+```
+
+- Two types: `secret` (default for new names; the value is write-only and
+  can never be read back) and `variable` (readable, shown by `list`).
+- The value is never accepted as `NAME=VALUE`, so it stays out of shell
+  history. It comes from `--body`, stdin, or a hidden prompt.
+- Setting an existing name changes only its value (plus `--type` / `--desc`
+  when given); type and description are kept otherwise.
+- Secrets come from the user. Do not invent values or paste a key the user
+  sent into a command line; ask them to run `creght env set NAME` themselves,
+  then confirm with `creght env list`.
+
 ## Asset Upload
 
 Use `creght upload` (see its `-h`) when site code needs an existing local file

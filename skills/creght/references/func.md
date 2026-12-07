@@ -70,9 +70,12 @@ Secrets and integrations
 - Never hard-code an API key, bearer token, password, webhook secret, or service
   credential — not in Func files, `talizen.config.ts`, pages, components,
   examples, comments, or generated output. Secrets come from `process.env`.
-- Env vars and integrations are configured by the **user** in
-  `panel/backend/env` and `panel/backend/integrations`. The CLI cannot manage
-  either; never claim to have set one up.
+- Env vars are managed with `creght env list/set/unset` (see
+  `references/cli.md` "Environment Variables") or in `panel/backend/env`. A
+  secret's value comes from the **user**: ask them to run `creght env set NAME`
+  (hidden prompt) instead of pasting it into the chat, and check with
+  `creght env list` before claiming it is set. Integrations are configured by
+  the user in `panel/backend/integrations`; the CLI cannot manage them.
 - Where the platform has a managed integration, the credential stays server-side
   and the capability is used through `ctx`. Never call the provider's HTTP API or
   write an `Authorization` header for such a capability, and never work around a

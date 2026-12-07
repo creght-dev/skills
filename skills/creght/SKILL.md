@@ -148,9 +148,13 @@ missing, such as an image `alt` binding.
 - Use structured `metadata`, not custom `seo` fields or duplicate raw SEO tags.
 - Use Func for backend workflows and persistent writes. Do not fake persistence
   in React state, expose project IDs, or create `/func/*` pages.
-- Keep secrets out of source. Func reads `process.env.NAME`; the user manually
-  manages env vars in Backend / Env at `panel/backend/env`. The CLI cannot
-  create, list, update, or delete env vars.
+- Keep secrets out of source. Func reads `process.env.NAME`. Env vars belong
+  to the project and are managed with `creght env list/set/unset` (or the
+  editor's Backend / Env, `panel/backend/env`). A secret's value comes from the
+  user: have them run `creght env set NAME` (hidden prompt) rather than pasting
+  it into the chat. See `references/cli.md` "Environment Variables".
+- Custom domains are managed with `creght domain` (bind, DNS check, HTTPS
+  certificate). See `references/cli.md` "Custom Domains".
 - Use browser `talizen/auth` `useAuth()` for auth UI. Do not implement account
   identity, passwords, sessions, OAuth callbacks, login, or registration with
   Func or JSON tables.
