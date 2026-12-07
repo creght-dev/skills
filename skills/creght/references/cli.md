@@ -510,6 +510,7 @@ creght table list --site_id=<project_id>/<site_id>
 creght table record get --site_id=<project_id>/<site_id> --table=<key> --id=<record_id> --out=./record.json
 creght table record create --site_id=<project_id>/<site_id> --table=<key> --data=./record.json
 creght func run --site_id=<project_id>/<site_id> --key=<key.method> --input=./input.json
+creght func logs --site_id=<project_id>/<site_id> [--key=<func>] [--only_error] [--console]
 ```
 
 Use file-based JSON input for schemas, content, and form payloads when a command
@@ -532,6 +533,9 @@ For backend features:
   derived from file paths under `backend/func/`.
 - Invoke methods with `key.method`, for example `booking.create`.
 - Use `creght func run` only to self-test a Func method with sample input.
+- Use `creght func logs` to see real runs (live site and editor preview):
+  status, duration, error, and with `--console` what the code logged. Start
+  here when a user reports a backend error; `--before=<time>` pages back.
 - The CLI intentionally does not expose `creght func list/get/create/update/delete`.
   Func CRUD must go through `backend/func` files plus `creght push`.
 - Use `talizen/auth` for auth UI. React components should use `useAuth()` for
@@ -622,6 +626,38 @@ creght env unset OLD_KEY
 - Secrets come from the user. Do not invent values or paste a key the user
   sent into a command line; ask them to run `creght env set NAME` themselves,
   then confirm with `creght env list`.
+
+## Redirects, Analytics, Site Users And Names
+
+```bash
+creght redirect list
+creght redirect add /old-page /new-page            # 301 by default; --type=302
+creght redirect add /blog/* /news/*
+creght redirect remove /old-page
+creght stats                       # last 7 days: PV/UV/IP per day, top pages, referrers, countries
+creght stats --from=2026-11-01 --to=2026-11-30
+creght stats visits | events | project
+creght auth users list [--search=<text>]
+creght auth users get <user_id|email>
+creght auth users unlock <user>
+creght auth users reset-password <user> [--password-stdin]
+creght project rename "New name"
+creght site rename "New name"
+```
+
+- Redirects apply to the live site right away, with no push or publish, and
+  are not part of version snapshots. `<from>` starts with `/`; one trailing
+  `/*` wildcard is allowed. Add 301s when renaming pages or moving domains so
+  old links and search rankings follow.
+- `stats` counts the published site only (preview visits are not counted).
+  The plan limits how far back data goes and the backend silently cuts the
+  window, so a 30-day request may show only recent days.
+- `auth users` are the site's own signed-in users (from `talizen/auth`), not
+  project members. They are real people's data: show only what the task needs.
+  `reset-password` without a password generates one and prints it once; never
+  reset or unlock without the user asking.
+- Rename changes the display name in the editor and lists, not the URL or
+  domains.
 
 ## Asset Upload
 

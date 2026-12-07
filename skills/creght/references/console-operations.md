@@ -18,8 +18,8 @@ check the filing status and see the
 
 ## Analytics
 
-View published-site statistics in **Settings → Analytics**. Preview visits are
-not counted. For custom event tracking changes, read `references/analytics.md`.
+View published-site statistics in **Settings → Analytics**, or with
+`creght stats` (`references/cli.md`). Preview visits are not counted. For custom event tracking changes, read `references/analytics.md`.
 
 ## Publishing
 
