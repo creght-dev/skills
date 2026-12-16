@@ -141,22 +141,30 @@ creght push --dir=./creght-site
 
    The `diff` create list must contain site files only.
 
-2. Get the addresses with `creght url --site_id=<project_id>/<site_id>` and
-   check every converted route on the **preview** URL (desktop and mobile).
-   The preview serves the push immediately; a stale or broken page is a bug,
-   not lag — re-open it with `?dev` and read `references/error-handling.md`.
-3. Publish only because the user asked to deploy or go live. A request to
-   "deploy this site" counts; finishing the conversion does not. If the user
-   only asked to convert or preview, stop at the preview URL and say production
-   is unchanged.
+2. Get the addresses with `creght url --site_id=<project_id>/<site_id>`. It
+   prints three lines: `Preview` (e.g. `https://<site_id>.preview.creght.cn/`),
+   `Live` (with the version it serves), and `Editor`. Check every converted
+   route on the **Preview** URL (desktop and mobile). The preview serves the
+   push immediately; a stale or broken page is a bug, not lag — re-open it with
+   `?dev` and read `references/error-handling.md`.
+3. **Hand the user the Preview URL to review**, copied from `creght url`. Before
+   the first publish the Live URL still serves the empty starter version (or a
+   404), so never give the Live URL as the address to check — the user will see
+   a blank or missing page and think the deploy failed.
+4. Publish only because the user asked to deploy or go live. A request to
+   "deploy this site" that also asks to confirm first means: send the Preview
+   URL, wait for the confirmation, then publish. If the user only asked to
+   convert or preview, stop at the Preview URL and say production is unchanged.
 
 ```bash
 creght publish --site_id=<project_id>/<site_id>
 ```
 
-4. Return both addresses to the user (printed by `publish` and `creght url`):
-   - **Live URL**, e.g. `https://<site_id>.site.creght.cn`
-   - **Editor URL**, e.g. `https://creght.cn/editor/project/<project_id>/site/<site_id>`
+5. After publishing, open the Live URL once to confirm it now serves the new
+   version, then return both addresses to the user, copied from `publish` /
+   `creght url` output rather than assembled by hand:
+   - **Live URL**, e.g. `https://<site_id>.site.creght.cn/`
+   - **Editor URL**, the `Editor` line of `creght url`
 
    The free plan serves the site on that `*.site.creght.cn` address. Binding
    the user's own domain (`creght domain`, `references/cli.md` "Custom

@@ -78,6 +78,18 @@ bunx skills add creght-dev/skills -g -y
 
 After installation, supported Codex/agent environments will automatically load the corresponding skill guidance when working with Creght projects.
 
+### WorkBuddy
+
+`npx skills add` has no WorkBuddy target. WorkBuddy loads user skills from `~/.workbuddy/skills/`, so copy the two skill folders there:
+
+```bash
+git clone --depth 1 https://github.com/creght-dev/skills /tmp/creght-skills
+mkdir -p ~/.workbuddy/skills
+cp -R /tmp/creght-skills/skills/creght /tmp/creght-skills/skills/site-replica ~/.workbuddy/skills/
+```
+
+Or just tell WorkBuddy: "按 https://github.com/creght-dev/skills 的 readme 把 Creght Skill 装到 ~/.workbuddy/skills". To update, run the same commands again.
+
 ### DeepSeek Harness (dsh)
 
 This repository is also a dsh bundle, so it installs into a dsh profile directly (requires `pnpm` on `PATH`):
