@@ -343,7 +343,9 @@ To keep an image untouched, put `data-tz-img="original"` on it or write your own
 ## Porting A Bundler Project
 
 To bring an existing Vite/webpack app into a Creght site, port its source, not
-its build output — the platform bundles site code itself:
+its build output — the platform bundles site code itself. For a whole site
+(Next.js, plain HTML, routes, forms, publishing) follow
+`references/deploy-existing-site.md`; the core steps are:
 
 1. Move the modules under `components/` and turn the entry into a page.
 2. Replace dependencies with built-ins where `creght runtime packages` has

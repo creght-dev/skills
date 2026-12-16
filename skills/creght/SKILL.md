@@ -1,7 +1,8 @@
 ---
 name: creght
 description: >
-  Use when working with Creght sites or the Creght CLI, including pulling site
+  Use when working with Creght sites or the Creght CLI, including deploying an
+  existing local website (Vite, React, Next.js, or HTML) to Creght, pulling site
   code locally, pushing local changes, resolving sync conflicts, writing
   Creght-compatible React pages/components code, CMS, form, Auth, and Func
   backend integration, routing, styling, metadata, previewing, publishing,
@@ -170,6 +171,9 @@ reach its topic; do not read the others.
 - `cli.md` — CLI install/use, discovery, pull/diff/push/resolve, conflicts,
   `.creghtignore`, site templates, platform data, backend commands, preview vs.
   publish, site versions and rollback, asset upload.
+- `deploy-existing-site.md` — deploy an existing local Vite, React, Next.js, or
+  HTML website: separate workspace, stack conversion, asset upload, packages
+  and SSR, push, verify, publish, and the URLs to hand back.
 - `site-code.md` — routes, pages/components, SSR data loading, imports,
   importMap, `talizen.config.ts`, redirects, package types, `public/` static
   files.

@@ -26,9 +26,10 @@ Do **not** blind-copy. When porting guidance from `talizen-system`:
 1. **Filenames** — all three skills use lowercase kebab-case under `references/`
    (`cms.md`, `forms.md`, `error-handling.md`, `site-code.md`); `SKILL.md` links
    files by name, so keep this consistent across the three.
-2. **Keep external-only files** — `cli.md` and `site-code.md` exist only in the
-   external skills (they document the CLI / local workflow). `talizen-system` has
-   no equivalent; never delete them during a sync.
+2. **Keep external-only files** — `cli.md`, `site-code.md`, and
+   `deploy-existing-site.md` exist only in the external skills (they document
+   the CLI / local workflow). `talizen-system` has no equivalent; never delete
+   them during a sync.
 3. **Filter platform-only content** — strip or rewrite anything that assumes the
    in-platform agent: the `lint` / `create_version` / `diff_patch_file` /
    `fetch_module_types` / `create_collection` / import-map tools, and the

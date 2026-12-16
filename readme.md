@@ -4,7 +4,7 @@ This repository provides Codex/agent skills for Creght. They help agents underst
 
 ## Skills
 
-- **`creght`** — the base platform skill: CLI workflows, pages/components conventions, CMS, forms, Auth, Func backend, SEO, publishing.
+- **`creght`** — the base platform skill: deploying an existing local website (Vite, React, Next.js, HTML), CLI workflows, pages/components conventions, CMS, forms, Auth, Func backend, SEO, publishing.
 - **`site-replica`** — replicate any existing website onto Creght ("复刻网站"): probes the source in a real browser, audits every animation and interaction, rebuilds it as an original React/Tailwind implementation with license-safe placeholder assets, then verifies desktop + mobile against the source in a loop until parity. Builds on top of `creght`.
 
 ## What This Skill Does
@@ -37,6 +37,30 @@ https://www.creght.cn/docs/ai/ai-edit-content-guide 新增一个文章，内容�
 ```text
 复刻 https://example-portfolio.framer.website/ 到 Creght，保留布局和所有动效，独立运行直到完成
 ```
+
+## Deploy a local website with your AI agent
+
+Already built a site locally with Claude Code, Codex, Cursor or DeepSeek Harness (dsh)? Paste this into your coding agent inside the project folder:
+
+```text
+Deploy this local website to Creght.
+1. Install the Creght CLI (npm install -g creght-cli) and the Creght skill (npx skills add creght-dev/skills -g -y).
+2. Run `creght login` and wait until I finish signing in in the browser.
+3. Create a Creght project (`creght project create`) and port my existing pages, styles, imports and local assets to Creght's React + Tailwind format in a separate folder (upload local images with `creght upload`).
+4. Push and send me the preview URL. After I confirm, publish (`creght publish`) and give me the live URL and the editor URL.
+```
+
+中文版：
+
+```text
+把这个本地网站部署到 Creght。
+1. 安装 Creght CLI（npm install -g creght-cli）和 Creght Skill（npx skills add creght-dev/skills -g -y）。
+2. 运行 creght login，等我在浏览器里登录。
+3. 用 creght project create 建项目，在单独的文件夹里把现有页面、样式、依赖和本地图片改成 Creght 的 React + Tailwind 写法（本地图片用 creght upload 上传）。
+4. 推到预览，把预览链接发给我；我确认后再 creght publish，把线上网址和编辑器地址发给我。
+```
+
+The free plan publishes to a `*.site.creght.cn` address; binding your own domain needs a paid plan. See [免费部署](https://www.creght.cn/free-deploy) for details.
 
 ## Installation
 
