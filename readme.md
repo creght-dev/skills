@@ -6,6 +6,15 @@ This repository provides Codex/agent skills for Creght. They help agents underst
 
 - **`creght`** — the base platform skill: deploying an existing local website (Vite, React, Next.js, HTML), CLI workflows, pages/components conventions, CMS, forms, Auth, Func backend, SEO, publishing.
 - **`site-replica`** — replicate any existing website onto Creght ("复刻网站"): probes the source in a real browser, audits every animation and interaction, rebuilds it as an original React/Tailwind implementation with license-safe placeholder assets, then verifies desktop + mobile against the source in a loop until parity. Builds on top of `creght`.
+- **`trade-site-build`** — plan, build, redesign and launch multilingual B2B export sites from catalogs or existing websites, including CMS, inquiry forms and redirects.
+- **`trade-site-ops`** — diagnose organic traffic and inquiries using authorized reports, plan buyer-focused content, and track changes after launch.
+
+### 外贸独立站示例
+
+- 搭建或改版 · 「根据这份家具画册，规划面向中东批发商的英阿双语网站，先列资料缺口、产品分类和询盘流程。」
+- 上线后运营 · 「用这份脱敏 GSC 报表找出曝光高但点击少的采购词，列出优先改的页面、依据和复查指标。」
+
+两个 Skill 在本地配合 `creght` 使用。Creght AI 网页版由平台加载，用户可以直接描述任务。分析第三方数据需要已授权的数据源或用户提供的报表。
 
 ## What This Skill Does
 
@@ -80,12 +89,12 @@ After installation, supported Codex/agent environments will automatically load t
 
 ### WorkBuddy
 
-`npx skills add` has no WorkBuddy target. WorkBuddy loads user skills from `~/.workbuddy/skills/`, so copy the two skill folders there:
+`npx skills add` has no WorkBuddy target. WorkBuddy loads user skills from `~/.workbuddy/skills/`, so copy all four skill folders there:
 
 ```bash
 git clone --depth 1 https://github.com/creght-dev/skills /tmp/creght-skills
 mkdir -p ~/.workbuddy/skills
-cp -R /tmp/creght-skills/skills/creght /tmp/creght-skills/skills/site-replica ~/.workbuddy/skills/
+cp -R /tmp/creght-skills/skills/* ~/.workbuddy/skills/
 ```
 
 Or just tell WorkBuddy: "按 https://github.com/creght-dev/skills 的 readme 把 Creght Skill 装到 ~/.workbuddy/skills". To update, run the same commands again.
