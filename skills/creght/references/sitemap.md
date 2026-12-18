@@ -72,8 +72,8 @@ that array.
 
 Prefer `generateStaticParams` for ordinary sites: it keeps each route's URL list
 next to that route. Reach for `/sitemap.ts` when the sitemap needs something the
-per-route expansion cannot express, such as cross-domain language alternates or
-URLs that belong to no page file.
+per-route expansion cannot express, such as language versions served by a
+different site or URLs that belong to no page file.
 
 Use `talizen/cms` inside `/sitemap.ts` when sitemap entries depend on CMS list
 pages or CMS detail pages.
@@ -109,6 +109,12 @@ Rules:
 4. Treat CMS fields as optional and skip entries that cannot produce a valid
    URL.
 5. Keep sitemap data serializable; do not return React elements or page props.
+6. Leave out `alternates` for language versions this site serves. Creght
+   already writes hreflang links into every page's `<head>` from the i18n config,
+   `i18n.domains` included, so repeating them here adds nothing and can
+   contradict them; they also make browsers show the sitemap as run-on text
+   instead of the XML tree. Write `alternates` only for language versions served
+   by a different site.
 
 ## CMS Pages
 
