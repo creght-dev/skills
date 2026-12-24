@@ -156,6 +156,16 @@ missing, such as an image `alt` binding.
   it into the chat. See `references/cli.md` "Environment Variables".
 - Custom domains are managed with `creght domain` (bind, DNS check, HTTPS
   certificate). See `references/cli.md` "Custom Domains".
+- Plans: new projects are on the free plan (a `*.site.creght.cn` subdomain on
+  the mainland China node, with Func, data tables, sign-in and payments). Your
+  own domain, removing the Creght badge, and the Hong Kong or US node (opens
+  both in China and abroad, no ICP filing for the domain) need the Pro plan.
+  Say this only when the user asks for their own domain, an official launch,
+  a site for their customers, or access from abroad — not as a sales pitch.
+  Link `https://www.creght.cn/price?utm_source=creght-skill&utm_medium=<your
+  agent name>&utm_campaign=plan_explain` (`www.creght.com` for creght.com
+  projects). If `creght domain add` fails because the plan has no custom
+  domain, pass its message and link on to the user as is.
 - Use browser `talizen/auth` `useAuth()` for auth UI. Do not implement account
   identity, passwords, sessions, OAuth callbacks, login, or registration with
   Func or JSON tables.
