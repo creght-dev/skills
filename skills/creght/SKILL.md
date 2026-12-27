@@ -145,6 +145,9 @@ missing, such as an image `alt` binding.
   `public/` (served at the domain root); a project-root `index.html` is NOT
   served. `public/` is versioned site source with a small per-file cap
   (`creght runtime limits`); large files go to the CDN via `creght upload`.
+  Both are public to anyone with the URL. Files behind a password, sign-in or
+  payment go through `creght upload --private` and `references/private-files.md`;
+  never split or base64-encode files to fit the cap.
   For one-file artifacts (deck/poster/preview) read `references/site-code.md`.
 - Use structured `metadata`, not custom `seo` fields or duplicate raw SEO tags.
 - Use Func for backend workflows and persistent writes. Do not fake persistence

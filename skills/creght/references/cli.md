@@ -666,3 +666,6 @@ to become a Creght-hosted asset (downloaded stock images, generated favicons,
 mockups). For assets created inside a Func at runtime, use
 `ctx.assets.upload({ filename, mimeType, base64 })` from the Func instead;
 persist the returned CDN URL in JSON tables, never base64 payloads.
+
+For files that must not be public, add `--private`: it prints a file id instead
+of a URL. See `references/private-files.md`.
