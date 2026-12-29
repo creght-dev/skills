@@ -113,6 +113,8 @@ Boundaries
 - A browser-selected `File`/`Blob` uploads through `uploadAsset` from
   `talizen/assets`. Do not base64-encode browser files through `invoke()` just
   to reach `ctx.assets.upload`, which is only for bytes generated inside Func.
+  Files used once take `deleteAfter` in seconds (see "Temporary files" in
+  `references/cli.md`) so they do not pile up in the plan's storage.
   Never store or return large base64 payloads. Use `creght upload` only for
   local build-time files.
 

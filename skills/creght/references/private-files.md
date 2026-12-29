@@ -22,6 +22,12 @@ site down or take it offline.
 Also in Func: `ctx.files.upload({ filename, mimeType, base64 })` → `{ id, size }`
 for content generated at runtime, and `ctx.files.delete(id)`.
 
+`expiresIn` ends a link; the file stays and can be signed again. For a file that
+should itself disappear, pass `--delete-after=10m` to the CLI or
+`deleteAfter: 600` to `ctx.files.upload`: at that time links stop working,
+`signUrls` answers "not found", and the file is deleted from storage. See
+"Temporary files" in `references/cli.md`.
+
 If a call answers that private files are not configured, the platform the site
 is on does not offer them yet. Tell the user; do not fall back to a public upload.
 
@@ -36,7 +42,7 @@ is on does not offer them yet. Tell the user; do not fall back to a public uploa
 - **Not in `getServerSideProps`.** It throws there: links expire, and the HTML
   can be cached and served to another visitor. Call the Func from the browser.
 - Store ids, never signed URLs.
-- `expiresIn` is in seconds, 60–3600, default 300; the link may live up to half
+- `expiresIn` is in seconds, 30–3600, default 300; the link may live up to half
   as long again. Up to 100 ids per call; one unknown id fails the whole call.
 - A link works for anyone it is forwarded to until it expires. Shorten
   `expiresIn` when that matters.

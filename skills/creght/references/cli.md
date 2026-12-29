@@ -669,3 +669,28 @@ persist the returned CDN URL in JSON tables, never base64 payloads.
 
 For files that must not be public, add `--private`: it prints a file id instead
 of a URL. See `references/private-files.md`.
+
+### Temporary files
+
+Uploads stay in storage, and count towards the plan, until someone deletes them.
+When a file is needed once (a generated export to download, an input handed to
+an AI service, an intermediate render), give it a lifetime at upload:
+
+| Where | How |
+| --- | --- |
+| CLI | `creght upload ... --delete-after=10m` (`30s`, `5m`, `24h`, `7d`), also with `--private` |
+| Func | `deleteAfter: 600` (seconds) in `ctx.assets.upload` and `ctx.files.upload`; next to `upload: true` in `ctx.ai.openai.image` and `ctx.tts.azure.speak` |
+| Browser | `uploadAsset(file, { deleteAfter: 600 })` from `talizen/assets` |
+| MCP | `delete_after: 600` in `asset_upload`, `asset_pre_upload`, `private_file_pre_upload` |
+
+- 30 seconds to 30 days, counted from the end of the upload. It is set once, at
+  upload; to keep a file after all, upload it again without a lifetime.
+- The file is deleted for good about half a minute after the time is up. A
+  public URL may be served from CDN or browser cache for up to about a minute
+  more, so it is no way to hide content. For that use `--private`: its links
+  stop working on time.
+- Never use it for anything a page, CMS entry or table record keeps pointing to:
+  the link breaks. When a record stores such a URL, store its expiry too.
+- Copying a site does not copy temporary files.
+- An error saying the deployment does not support it means nothing was uploaded.
+  Tell the user; do not retry without the option unless they agree to keep the file.

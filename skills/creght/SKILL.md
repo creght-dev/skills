@@ -147,7 +147,8 @@ missing, such as an image `alt` binding.
   (`creght runtime limits`); large files go to the CDN via `creght upload`.
   Both are public to anyone with the URL. Files behind a password, sign-in or
   payment go through `creght upload --private` and `references/private-files.md`;
-  never split or base64-encode files to fit the cap.
+  never split or base64-encode files to fit the cap. Files used only once get
+  `--delete-after` ("Temporary files" in `references/cli.md`).
   For one-file artifacts (deck/poster/preview) read `references/site-code.md`.
 - Use structured `metadata`, not custom `seo` fields or duplicate raw SEO tags.
 - Use Func for backend workflows and persistent writes. Do not fake persistence
