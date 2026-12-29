@@ -686,9 +686,9 @@ an AI service, an intermediate render), give it a lifetime at upload:
 - 30 seconds to 30 days, counted from the end of the upload. It is set once, at
   upload; to keep a file after all, upload it again without a lifetime.
 - The file is deleted for good about half a minute after the time is up. A
-  public URL may be served from CDN or browser cache for up to about a minute
-  more, so it is no way to hide content. For that use `--private`: its links
-  stop working on time.
+  public URL that was opened before may keep working from CDN or browser cache,
+  so this frees storage but is no way to hide content. For that use `--private`:
+  its links stop working on time.
 - Never use it for anything a page, CMS entry or table record keeps pointing to:
   the link breaks. When a record stores such a URL, store its expiry too.
 - Copying a site does not copy temporary files.
