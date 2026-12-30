@@ -50,6 +50,9 @@ is on does not offer them yet. Tell the user; do not fall back to a public uploa
   on `onError`, once per image, so a broken file cannot loop.
 - No automatic resizing or WebP. Upload a small version next to the original and
   show that one in grids.
+- Use links in `<img>`, `<video>`, `<audio>` or as downloads. Opened directly they
+  may download instead of displaying, so do not embed a PDF with an `<iframe>`;
+  offer it as a download. `.apk` and `.ipa` files may be refused.
 - Copying a site or making it a template does not copy private files.
 
 ## Password-protected gallery
